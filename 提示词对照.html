@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>风格对照 · 文生图 / 文生视频</title>
+<title>提示词对照 · 风格 / 镜头 / 动作</title>
 <style>
   :root {
     --bg: #efe6d8;
@@ -91,14 +91,26 @@
     background: var(--accent);
     color: var(--accent-ink);
   }
-  #q {
+  .q {
     border: 1px solid var(--line);
     background: var(--paper);
     border-radius: 999px;
     padding: 8px 14px;
     min-width: min(260px, 100%);
   }
-  #count { color: var(--muted); font-size: 13px; }
+  .count { color: var(--muted); font-size: 13px; }
+  .modes { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 0; }
+  .modes button {
+    border: 1px solid transparent;
+    background: var(--chip);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 8px 16px;
+    cursor: pointer;
+  }
+  .modes button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+  .library { display: none; }
+  .library.on { display: block; }
   .grid { display: grid; gap: 18px; padding-bottom: 64px; }
   .card {
     display: grid;
@@ -202,14 +214,22 @@
 <body>
 <header>
   <p class="eyebrow">文生图 · 文生视频</p>
-  <h1>风格对照</h1>
-  <p class="lead">大多数风格用同一条街：年轻女子、橘猫、柯基、红自行车、咖啡杯、速写本、帆布袋、蕨类盆栽、拱窗建筑、路灯、白鸽。模拟恐怖另用一条 1990 年代的县城布店街，用来对照本地台、录像带和监控。换掉的是风格句。</p>
+  <h1>提示词对照</h1>
+  <p class="lead">三条分开写。风格换画法，镜头换机位，动作换她正在做的事。风格大多用同一条咖啡馆街：年轻女子、橘猫、柯基、红自行车、咖啡杯、速写本、帆布袋、蕨类盆栽、拱窗建筑、路灯、白鸽。模拟恐怖另用一条 1990 年代的县城布店街。镜头和动作把画法锁成电影写实，避免和风格搅在一起。</p>
+  <nav class="modes" aria-label="分成三页">
+    <button type="button" data-lib="lib-style" aria-pressed="true">风格</button>
+    <button type="button" data-lib="lib-camera" aria-pressed="false">镜头</button>
+    <button type="button" data-lib="lib-action" aria-pressed="false">动作</button>
+  </nav>
+</header>
 
+<main>
+  <section class="library on" id="lib-style" data-unit="种">
   <div class="howto">
     <section class="panel">
       <h2>怎么用</h2>
       <ol class="steps">
-        <li>风格句放在提示词最前面。</li>
+        <li>这一页只复制风格句，放在提示词最前面。镜头和动作到上面另两页。</li>
         <li>后面接你自己的人物、动作和镜头。</li>
         <li>中文给中文模型，英文给英文模型。不稳定时两句一起贴。</li>
         <li>做视频时，第一句写风格，结尾用四到八个词再钉一次，动作单独写。</li>
@@ -240,13 +260,10 @@
       <button type="button" data-cat="genre" aria-pressed="false">类型氛围</button>
       <button type="button" data-cat="analog" aria-pressed="false">模拟恐怖</button>
     </div>
-    <input id="q" type="search" placeholder="搜风格、关键词" aria-label="搜索风格">
-    <span id="count">33 种</span>
+    <input class="q" type="search" placeholder="搜风格、关键词" aria-label="搜索风格">
+    <span class="count">33 种</span>
   </div>
-</header>
-
-<main>
-  <div class="grid" id="grid">
+  <div class="grid">
 
     <article class="card" id="cinematic" data-cat="photo">
       <button class="shot" type="button" aria-label="放大这张图"><img src="images/style-cinematic.jpg" alt="电影写实：石阶上的女子、橘猫、柯基、红自行车和拱窗咖啡馆"></button>
@@ -711,11 +728,298 @@
     </article>
 
   </div>
-  <p class="empty" id="empty">没有符合的风格。</p>
+  <p class="empty">没有符合的风格。</p>
+  </section>
+
+  <section class="library" id="lib-camera" data-unit="个">
+    <div class="howto">
+      <section class="panel">
+        <h2>镜头怎么用</h2>
+        <ol class="steps">
+          <li>画法锁成电影写实。人还在那条街上，姿势先不动。</li>
+          <li>一次只换景别、角度，或一种运动。</li>
+          <li>全景平视就是风格页里「电影写实」那一张，这里不重复。</li>
+          <li>推和拉的静帧分不清景别，所以不单列。视频里写成：从全景缓推到近景，一个镜头，不切换。</li>
+        </ol>
+      </section>
+      <section class="panel">
+        <div class="scene-head"><span>画面锁 · 中文</span><button class="copy" type="button">复制</button></div>
+        <p class="text" id="look-zh">电影写实，自然午后光，浅景深。同一位年轻女子：齐肩黑发，米色外套，深色长裤，棕色短靴。同一条街：两层浅色石楼，三扇拱窗，绿白条纹遮阳篷，橘猫，小柯基，红色城市自行车，带盖纸杯，打开的速写本，帆布袋，陶盆蕨类，黑色铁艺路灯，鹅卵石，天空一只白鸽。不要换人，不要换地点，不要文字，不要水印。</p>
+        <div class="scene-head" style="margin-top:10px"><span>画面锁 · English</span><button class="copy" type="button">复制</button></div>
+        <p class="text" id="look-en">Cinematic photoreal, natural afternoon light, shallow depth of field. The same young woman: shoulder-length black hair, cream coat, dark trousers, brown boots. The same street: a two-story pale stone building, three arched windows, a green-and-white striped awning, an orange tabby, a small corgi, a red city bicycle, a lidded paper cup, an open sketchbook, a canvas tote, a fern in a terracotta pot, a black iron lamp, cobblestones, one white dove in the sky. Do not change the person or the place. No text, no watermark.</p>
+      </section>
+    </div>
+    <div class="toolbar">
+      <div class="filters" role="toolbar" aria-label="按镜头筛选">
+        <button type="button" data-cat="all" aria-pressed="true">全部</button>
+        <button type="button" data-cat="size" aria-pressed="false">景别</button>
+        <button type="button" data-cat="angle" aria-pressed="false">角度</button>
+        <button type="button" data-cat="move" aria-pressed="false">运镜</button>
+      </div>
+      <input class="q" type="search" placeholder="搜镜头" aria-label="搜索镜头">
+      <span class="count">10 个</span>
+    </div>
+    <div class="grid">
+
+    <article class="card" id="cam-long" data-cat="size" data-join="look">
+      <button class="shot" type="button" aria-label="放大这张图"><img src="images/cam-long.jpg" alt="远景：人变小，天空和街道占了大部分"></button>
+      <div class="body">
+        <p class="kicker">景别</p>
+        <h2>远景<span>Long shot</span></h2>
+        <p class="when">人先变小，街和天先被看见。</p>
+        <p class="note">这张楼被收成了一层，两层拱窗没有守住。远景要看的是人变小。句尾再钉一次建筑。</p>
+        <div class="prompt"><div class="row"><span>中文</span><button class="copy" type="button">复制</button></div><p class="text" data-lang="zh">远景，平视，机位退到街对面。年轻女子在石阶上变得较小，仍能认出米色外套。天空和路面占画面的大部分。两层浅色石楼、三扇拱窗、绿白条纹遮阳篷都要留着。不要把人裁出画面。</p></div>
+        <div class="prompt"><div class="row"><span>English</span><button class="copy" type="button">复制</button></div><p class="text" data-lang="en">Long shot, eye level, camera well back across the street. The woman is small on the steps but her cream coat is still recognizable. Sky and cobblestones take most of the frame. Keep the two-story pale stone building, three arched windows, and the green-and-white striped awning. Do not crop her out.</p></div>
+        <div class="actions"><button class="join" type="button" data-lang="zh">复制中文整段</button><button class="join" type="button" data-lang="en">复制英文整段</button></div>
+        <ul class="tags"><li>人变小</li><li>天更大</li><li>平视</li><li>留住楼</li></ul>
+      </div>
+    </article>
+
+    <article class="card" id="cam-medium" data-cat="size" data-join="look">
+      <button class="shot" type="button" aria-label="放大这张图"><img src="images/cam-medium.jpg" alt="中景：取到腰，脸清楚，猫和狗还在"></button>
+      <div class="body">
+        <p class="kicker">景别</p>
+        <h2>中景<span>Medium shot</span></h2>
+        <p class="when">要看见表情，也知道她坐在台阶上。</p>
+        <p class="note">切在腰附近。自行车可以出画，猫或狗留一只。</p>
+        <div class="prompt"><div class="row"><span>中文</span><button class="copy" type="button">复制</button></div><p class="text" data-lang="zh">中景，平视，取到腰以上。脸看得清，米色外套和石阶还在。橘猫或柯基至少一只在画面里。背后的拱窗变软。不要全身，不要脸部特写。</p></div>
+        <div class="prompt"><div class="row"><span>English</span><button class="copy" type="button">复制</button></div><p class="text" data-lang="en">Medium shot, eye level, framed from the waist up. Face readable, cream coat and the step still there. At least the cat or the corgi stays in frame. Arched windows behind her go soft. Not a full-body shot, not a face close-up.</p></div>
+        <div class="actions"><button class="join" type="button" data-lang="zh">复制中文整段</button><button class="join" type="button" data-lang="en">复制英文整段</button></div>
+        <ul class="tags"><li>腰以上</li><li>表情</li><li>背景变软</li></ul>
+      </div>
+    </article>
+
+    <article class="card" id="cam-close" data-cat="size" data-join="look">
+      <button class="shot" type="button" aria-label="放大这张图"><img src="images/cam-close.jpg" alt="近景：肩膀以上，眼睛清楚，遮阳篷化成色块"></button>
+      <div class="body">
+        <p class="kicker">景别</p>
+        <h2>近景<span>Close-up</span></h2>
+        <p class="when">情绪在脸上。街只剩色块。</p>
+        <p class="note">还是这张脸、这件外套。不要换成另一个人。</p>
+        <div class="prompt"><div class="row"><span>中文</span><button class="copy" type="button">复制</button></div><p class="text" data-lang="zh">近景，平视，取到胸口以上。焦点在眼睛，齐肩黑发和米色外套的领口还在。拱窗和条纹遮阳篷变成柔和的色块。不要全身，不要换脸。</p></div>
+        <div class="prompt"><div class="row"><span>English</span><button class="copy" type="button">复制</button></div><p class="text" data-lang="en">Close-up, eye level, framed from the chest up. Focus on the eyes. Shoulder-length black hair and the cream coat collar stay in frame. Arched windows and the striped awning become soft color. Not a full-body shot. Do not change her face.</p></div>
+        <div class="actions"><button class="join" type="button" data-lang="zh">复制中文整段</button><button class="join" type="button" data-lang="en">复制英文整段</button></div>
+        <ul class="tags"><li>眼睛</li><li>领口</li><li>色块背景</li></ul>
+      </div>
+    </article>
+
+    <article class="card" id="cam-insert" data-cat="size" data-join="look">
+      <button class="shot" type="button" aria-label="放大这张图"><img src="images/cam-insert.jpg" alt="特写：手、带盖纸杯和打开的速写本，猫在后面失焦"></button>
+      <div class="body">
+        <p class="kicker">景别</p>
+        <h2>特写<span>Insert</span></h2>
+        <p class="when">杯子和本子单独说话。</p>
+        <p class="note">这张可以没有脸。手从画外伸进来。不要把杯子上的字写进去。</p>
+        <div class="prompt"><div class="row"><span>中文</span><button class="copy" type="button">复制</button></div><p class="text" data-lang="zh">特写。焦点在石阶上的带盖纸杯和打开的速写本，石头纹理清楚。一只手从画面一侧伸入，正要碰到杯子。橘猫在后面失焦。不要出现整张脸，不要文字。</p></div>
+        <div class="prompt"><div class="row"><span>English</span><button class="copy" type="button">复制</button></div><p class="text" data-lang="en">Insert close-up. Focus on the lidded paper cup and the open sketchbook on the stone step, stone texture sharp. One hand enters from the side, about to touch the cup. The orange cat is soft behind them. No full face. No text.</p></div>
+        <div class="actions"><button class="join" type="button" data-lang="zh">复制中文整段</button><button class="join" type="button" data-lang="en">复制英文整段</button></div>
+        <ul class="tags"><li>纸杯</li><li>速写本</li><li>没有脸</li></ul>
+      </div>
+    </article>
+
+    <article class="card" id="cam-high" data-cat="angle" data-join="look">
+      <button class="shot" type="button" aria-label="放大这张图"><img src="images/cam-high.jpg" alt="俯拍：从高处看见台阶上的人、猫、狗和自行车"></button>
+      <div class="body">
+        <p class="kicker">角度</p>
+        <h2>俯拍<span>High angle</span></h2>
+        <p class="when">看人和猫狗在台阶上的位置。</p>
+        <p class="note">不是无人机垂直往下。大约二楼高度，脸还看得见。</p>
+        <div class="prompt"><div class="row"><span>中文</span><button class="copy" type="button">复制</button></div><p class="text" data-lang="zh">俯拍，机位在二楼高度，向下大约三十度。石阶上的人、猫、狗和自行车位置清楚，仍能看见她的脸。不要垂直俯视，不要只看见头顶。</p></div>
+        <div class="prompt"><div class="row"><span>English</span><button class="copy" type="button">复制</button></div><p class="text" data-lang="en">High angle from about a second-story window, looking down roughly thirty degrees. The woman, cat, dog, and bicycle read clearly on the steps, and her face is still visible. Not straight down. Not only the top of her head.</p></div>
+        <div class="actions"><button class="join" type="button" data-lang="zh">复制中文整段</button><button class="join" type="button" data-lang="en">复制英文整段</button></div>
+        <ul class="tags"><li>二楼高度</li><li>位置</li><li>脸还在</li></ul>
+      </div>
+    </article>
+
+    <article class="card" id="cam-low" data-cat="angle" data-join="look">
+      <button class="shot" type="button" aria-label="放大这张图"><img src="images/cam-low.jpg" alt="仰拍：贴着地面向上，自行车轮在前景，楼和天空变高"></button>
+      <div class="body">
+        <p class="kicker">角度</p>
+        <h2>仰拍<span>Low angle</span></h2>
+        <p class="when">楼和天空变大。车轮可以冲到前景。</p>
+        <p class="note">仰拍容易把自行车放大到前景。人还要全身留在画面里，表情保持平静。</p>
+        <div class="prompt"><div class="row"><span>中文</span><button class="copy" type="button">复制</button></div><p class="text" data-lang="zh">仰拍，机位贴着鹅卵石向上看。石楼和路灯变高，天空更大，白鸽在上方。红色自行车可以出现在前景。人物全身仍在，表情平静。不要英雄式仰望。</p></div>
+        <div class="prompt"><div class="row"><span>English</span><button class="copy" type="button">复制</button></div><p class="text" data-lang="en">Low angle, camera near the cobblestones looking up. The stone building and lamp grow tall, more sky, the dove above. The red bicycle may sit large in the foreground. She stays full length, expression calm, not a heroic pose.</p></div>
+        <div class="actions"><button class="join" type="button" data-lang="zh">复制中文整段</button><button class="join" type="button" data-lang="en">复制英文整段</button></div>
+        <ul class="tags"><li>贴地</li><li>天空</li><li>前景车轮</li></ul>
+      </div>
+    </article>
+
+    <article class="card" id="cam-dutch" data-cat="angle" data-join="look">
+      <button class="shot" type="button" aria-label="放大这张图"><img src="images/cam-dutch.jpg" alt="斜角：地平线倾斜，人和建筑本身不变形"></button>
+      <div class="body">
+        <p class="kicker">角度</p>
+        <h2>斜角<span>Dutch angle</span></h2>
+        <p class="when">只要一点不安。人和东西都不变形。</p>
+        <p class="note">斜的是地平线，不是脸。这和绘画页里的「超现实」不是一回事。</p>
+        <div class="prompt"><div class="row"><span>中文</span><button class="copy" type="button">复制</button></div><p class="text" data-lang="zh">斜角，地平线倾斜约十五度。人物、猫狗和建筑本身不变形，只是画面斜了。中远距离，全身可见。不要鱼眼，不要扭曲五官。</p></div>
+        <div class="prompt"><div class="row"><span>English</span><button class="copy" type="button">复制</button></div><p class="text" data-lang="en">Dutch angle, horizon tilted about fifteen degrees. The person, animals, and building are not distorted; only the frame is canted. Medium-wide, full bodies visible. No fisheye, no warped face.</p></div>
+        <div class="actions"><button class="join" type="button" data-lang="zh">复制中文整段</button><button class="join" type="button" data-lang="en">复制英文整段</button></div>
+        <ul class="tags"><li>斜地平线</li><li>不变形</li><li>约十五度</li></ul>
+      </div>
+    </article>
+
+    <article class="card" id="cam-slide" data-cat="move" data-join="look">
+      <button class="shot" type="button" aria-label="放大这张图"><img src="images/cam-slide.jpg" alt="横移：人坐着保持清楚，背后的楼有横向模糊"></button>
+      <div class="body">
+        <p class="kicker">运镜</p>
+        <h2>横移<span>Lateral dolly</span></h2>
+        <p class="when">视频。人不动，机位沿街滑。</p>
+        <p class="note">这是滑到一半的一帧：人和动物清楚，楼有横向模糊。不要让她站起来跑。</p>
+        <div class="prompt"><div class="row"><span>中文</span><button class="copy" type="button">复制</button></div><p class="text" data-lang="zh">一个连续的横移镜头，机位沿人行道从她左侧滑到右侧，她始终坐在画面中间。背景的拱窗和路灯横向掠过，可以有轻微运动模糊。不要她起身，不要变焦，不要切换。</p></div>
+        <div class="prompt"><div class="row"><span>English</span><button class="copy" type="button">复制</button></div><p class="text" data-lang="en">One continuous lateral dolly along the sidewalk, from her left to her right, while she stays seated in the middle of the frame. Arched windows and the lamp drift sideways, with slight motion blur. She does not stand. No zoom, no cut.</p></div>
+        <div class="actions"><button class="join" type="button" data-lang="zh">复制中文整段</button><button class="join" type="button" data-lang="en">复制英文整段</button></div>
+        <ul class="tags"><li>人不动</li><li>背景横移</li><li>不切换</li></ul>
+      </div>
+    </article>
+
+    <article class="card" id="cam-track" data-cat="move" data-join="look">
+      <button class="shot" type="button" aria-label="放大这张图"><img src="images/cam-track.jpg" alt="跟拍：她沿街走，自行车和猫留在身后的台阶上"></button>
+      <div class="body">
+        <p class="kicker">运镜</p>
+        <h2>跟拍<span>Tracking</span></h2>
+        <p class="when">视频。她在走，镜头在旁边跟着。</p>
+        <p class="note">跟拍和动作页的「推车」分开：这里手没有扶车，车留在台阶边。外套有时会被画长，句里写明短外套。</p>
+        <div class="prompt"><div class="row"><span>中文</span><button class="copy" type="button">复制</button></div><p class="text" data-lang="zh">跟拍。她从石阶上起身，沿鹅卵石街慢慢走，镜头在她侧前方同速跟随，全身可见。红色自行车和橘猫留在台阶上，落在后面。米色短外套，不要风衣。稳定，不要手持乱晃，不要切镜头。</p></div>
+        <div class="prompt"><div class="row"><span>English</span><button class="copy" type="button">复制</button></div><p class="text" data-lang="en">Tracking shot. She gets up from the steps and walks slowly along the cobblestones; the camera moves with her, just ahead and to the side, full body visible. The red bicycle and the orange cat stay on the steps and fall behind. Cream short coat, not a long trench. Stabilized, not shaky handheld, no cut.</p></div>
+        <div class="actions"><button class="join" type="button" data-lang="zh">复制中文整段</button><button class="join" type="button" data-lang="en">复制英文整段</button></div>
+        <ul class="tags"><li>她在走</li><li>车留在后面</li><li>短外套</li></ul>
+      </div>
+    </article>
+
+    <article class="card" id="cam-handheld" data-cat="move" data-join="look">
+      <button class="shot" type="button" aria-label="放大这张图"><img src="images/cam-handheld.jpg" alt="手持：人仍坐在台阶上，画面清楚，不是监控"></button>
+      <div class="body">
+        <p class="kicker">运镜</p>
+        <h2>手持<span>Handheld</span></h2>
+        <p class="when">像有人站在旁边举着相机。</p>
+        <p class="note">静帧几乎看不出晃，这张也接近三脚架。手持要写在句子里。不要写成监控或录像带。</p>
+        <div class="prompt"><div class="row"><span>中文</span><button class="copy" type="button">复制</button></div><p class="text" data-lang="zh">手持，像站在台阶侧面的人举起相机。地平线不完全水平，构图略偏，焦点偶尔软一下又回到她脸上。仍然是清楚的彩色电影画面。不要监控，不要录像带，不要剧烈晃动。</p></div>
+        <div class="prompt"><div class="row"><span>English</span><button class="copy" type="button">复制</button></div><p class="text" data-lang="en">Handheld, as if someone beside the steps raised a camera. Horizon not perfectly level, framing a little off-center, focus briefly soft then back on her face. Still a clear color cinematic image. Not CCTV, not VHS, no violent shake.</p></div>
+        <div class="actions"><button class="join" type="button" data-lang="zh">复制中文整段</button><button class="join" type="button" data-lang="en">复制英文整段</button></div>
+        <ul class="tags"><li>略偏</li><li>焦点会软</li><li>不是监控</li></ul>
+      </div>
+    </article>
+
+    </div>
+    <p class="empty">没有符合的镜头。</p>
+  </section>
+
+  <section class="library" id="lib-action" data-unit="个">
+    <div class="howto">
+      <section class="panel">
+        <h2>动作怎么用</h2>
+        <ol class="steps">
+          <li>画法仍是电影写实，机位锁成全景平视。</li>
+          <li>一次只写一个动作。要写「正在」，只写结果会变成摆拍。</li>
+          <li>不要把风格词再写进动作句。</li>
+          <li>跟拍是镜头页的事。这里的「推车」是站定的一帧，脚还没走。</li>
+        </ol>
+      </section>
+      <section class="panel">
+        <div class="scene-head"><span>画面锁 · 中文</span><button class="copy" type="button">复制</button></div>
+        <p class="text">电影写实，自然午后光，浅景深。同一位年轻女子：齐肩黑发，米色外套，深色长裤，棕色短靴。同一条街：两层浅色石楼，三扇拱窗，绿白条纹遮阳篷，橘猫，小柯基，红色城市自行车，带盖纸杯，打开的速写本，帆布袋，陶盆蕨类，黑色铁艺路灯，鹅卵石，天空一只白鸽。不要换人，不要换地点，不要文字，不要水印。</p>
+        <div class="scene-head" style="margin-top:10px"><span>画面锁 · English</span><button class="copy" type="button">复制</button></div>
+        <p class="text">Cinematic photoreal, natural afternoon light, shallow depth of field. The same young woman: shoulder-length black hair, cream coat, dark trousers, brown boots. The same street: a two-story pale stone building, three arched windows, a green-and-white striped awning, an orange tabby, a small corgi, a red city bicycle, a lidded paper cup, an open sketchbook, a canvas tote, a fern in a terracotta pot, a black iron lamp, cobblestones, one white dove in the sky. Do not change the person or the place. No text, no watermark.</p>
+      </section>
+    </div>
+    <div class="toolbar">
+      <input class="q" type="search" placeholder="搜动作" aria-label="搜索动作">
+      <span class="count">6 个</span>
+    </div>
+    <div class="grid">
+
+    <article class="card" id="act-rise" data-cat="action" data-join="look">
+      <button class="shot" type="button" aria-label="放大这张图"><img src="images/act-rise.jpg" alt="起身：她撑着台阶，正在站起来"></button>
+      <div class="body">
+        <p class="kicker">动作</p>
+        <h2>起身<span>Standing up</span></h2>
+        <p class="when">从坐到站的中间，不是已经站好。</p>
+        <p class="note">示例里有一只手伸向狗。句子写明双手撑在台阶上，猫和狗不要被碰到。</p>
+        <div class="prompt"><div class="row"><span>中文</span><button class="copy" type="button">复制</button></div><p class="text" data-lang="zh">她双手撑在石阶上，正在站起来，身体前倾，外套跟着动，一只脚还踏在台阶上。不要去碰猫和狗。全景，平视，地平线放平。</p></div>
+        <div class="prompt"><div class="row"><span>English</span><button class="copy" type="button">复制</button></div><p class="text" data-lang="en">Both hands planted on the stone step, she is in the middle of standing up, torso leaning forward, coat shifting, one foot still on the step. She does not touch the cat or the dog. Wide shot, eye level, level horizon.</p></div>
+        <div class="actions"><button class="join" type="button" data-lang="zh">复制中文整段</button><button class="join" type="button" data-lang="en">复制英文整段</button></div>
+        <ul class="tags"><li>正在站起</li><li>双手撑阶</li><li>不碰动物</li></ul>
+      </div>
+    </article>
+
+    <article class="card" id="act-lookback" data-cat="action" data-join="look">
+      <button class="shot" type="button" aria-label="放大这张图"><img src="images/act-lookback.jpg" alt="回头：她仍坐着，脸转向街道一侧"></button>
+      <div class="body">
+        <p class="kicker">动作</p>
+        <h2>回头<span>Looking back</span></h2>
+        <p class="when">人还坐着，脸转向街的一侧。</p>
+        <p class="note">不要写成已经起身离开。看的是街，不是看镜头。</p>
+        <div class="prompt"><div class="row"><span>中文</span><button class="copy" type="button">复制</button></div><p class="text" data-lang="zh">她仍坐在石阶上，上身转向一侧，回头看向街道深处，下巴离开镜头。手没有拿东西。猫和狗不动。全景，平视。</p></div>
+        <div class="prompt"><div class="row"><span>English</span><button class="copy" type="button">复制</button></div><p class="text" data-lang="en">She stays seated on the steps, torso turned to the side, looking back down the street, chin off the camera. Her hands hold nothing. The cat and dog do not move. Wide shot, eye level.</p></div>
+        <div class="actions"><button class="join" type="button" data-lang="zh">复制中文整段</button><button class="join" type="button" data-lang="en">复制英文整段</button></div>
+        <ul class="tags"><li>仍坐着</li><li>看向街</li><li>不看镜头</li></ul>
+      </div>
+    </article>
+
+    <article class="card" id="act-reach" data-cat="action" data-join="look">
+      <button class="shot" type="button" aria-label="放大这张图"><img src="images/act-reach.jpg" alt="伸手：她坐着，手伸向旁边的橘猫"></button>
+      <div class="body">
+        <p class="kicker">动作</p>
+        <h2>伸手<span>Reaching</span></h2>
+        <p class="when">手和猫发生关系，猫还在台阶上。</p>
+        <p class="note">写「伸向」，不要写「抱起」。示例里指尖已经很近，句子仍要求还没碰到。</p>
+        <div class="prompt"><div class="row"><span>中文</span><button class="copy" type="button">复制</button></div><p class="text" data-lang="zh">她坐着，一只手轻轻伸向旁边的橘猫，指尖还没碰到。猫坐着看这只手。柯基不动。不要把猫抱起来。全景，平视。</p></div>
+        <div class="prompt"><div class="row"><span>English</span><button class="copy" type="button">复制</button></div><p class="text" data-lang="en">Seated, she reaches one hand toward the orange cat beside her, fingertips not yet touching it. The cat sits and looks at the hand. The corgi does not move. Do not pick the cat up. Wide shot, eye level.</p></div>
+        <div class="actions"><button class="join" type="button" data-lang="zh">复制中文整段</button><button class="join" type="button" data-lang="en">复制英文整段</button></div>
+        <ul class="tags"><li>伸向</li><li>不抱起</li><li>猫留在台阶</li></ul>
+      </div>
+    </article>
+
+    <article class="card" id="act-cup" data-cat="action" data-join="look">
+      <button class="shot" type="button" aria-label="放大这张图"><img src="images/act-cup.jpg" alt="举杯：她坐着，把纸杯举到胸前"></button>
+      <div class="body">
+        <p class="kicker">动作</p>
+        <h2>举杯<span>Lifting the cup</span></h2>
+        <p class="when">杯子离开台阶，人还坐着。</p>
+        <p class="note">示例在台阶上又留了一只杯子。写明只有这一只，拿起来之后台阶上不再有杯子。</p>
+        <div class="prompt"><div class="row"><span>中文</span><button class="copy" type="button">复制</button></div><p class="text" data-lang="zh">她坐着，一手把台阶上唯一的那只带盖纸杯拿起来，举到胸前，盖子还盖着，没有喝。台阶上不再有第二只杯子。另一只手空着。全景，平视。</p></div>
+        <div class="prompt"><div class="row"><span>English</span><button class="copy" type="button">复制</button></div><p class="text" data-lang="en">Seated, she picks up the only lidded paper cup from the step and holds it at chest height. The lid stays on. She is not drinking. No second cup remains on the step. Her other hand is empty. Wide shot, eye level.</p></div>
+        <div class="actions"><button class="join" type="button" data-lang="zh">复制中文整段</button><button class="join" type="button" data-lang="en">复制英文整段</button></div>
+        <ul class="tags"><li>只有一只杯</li><li>盖子还在</li><li>不喝</li></ul>
+      </div>
+    </article>
+
+    <article class="card" id="act-bike" data-cat="action" data-join="look">
+      <button class="shot" type="button" aria-label="放大这张图"><img src="images/act-bike.jpg" alt="推车：她站在红自行车旁，一手扶着车把"></button>
+      <div class="body">
+        <p class="kicker">动作</p>
+        <h2>推车<span>About to push the bike</span></h2>
+        <p class="when">已经站到车旁，脚还没走。</p>
+        <p class="note">和镜头页的跟拍分开。这一条是站定的，手在车把上。</p>
+        <div class="prompt"><div class="row"><span>中文</span><button class="copy" type="button">复制</button></div><p class="text" data-lang="zh">她站在红色自行车旁，一手扶着车把，身体朝向街道，像正要推车离开，脚还没有跨出。橘猫仍坐在台阶上。全景，平视。</p></div>
+        <div class="prompt"><div class="row"><span>English</span><button class="copy" type="button">复制</button></div><p class="text" data-lang="en">She stands beside the red bicycle, one hand on the handlebar, body aimed down the street, about to push off, feet not yet stepping. The orange cat is still sitting on the steps. Wide shot, eye level.</p></div>
+        <div class="actions"><button class="join" type="button" data-lang="zh">复制中文整段</button><button class="join" type="button" data-lang="en">复制英文整段</button></div>
+        <ul class="tags"><li>手在车把</li><li>脚还没走</li><li>猫留在台阶</li></ul>
+      </div>
+    </article>
+
+    <article class="card" id="act-dove" data-cat="action" data-join="look">
+      <button class="shot" type="button" aria-label="放大这张图"><img src="images/act-dove.jpg" alt="仰看：她坐着，下巴抬起，看向天空的白鸽"></button>
+      <div class="body">
+        <p class="kicker">动作</p>
+        <h2>仰看<span>Watching the dove</span></h2>
+        <p class="when">视线在那只鸽子上。</p>
+        <p class="note">只抬下巴。不要举手去指，鸽子也不要落到她身上。</p>
+        <div class="prompt"><div class="row"><span>中文</span><button class="copy" type="button">复制</button></div><p class="text" data-lang="zh">她坐在石阶上，下巴抬起，目光对着天空中的那只白鸽。双手放在膝上，没有指向。鸽子还在天上。全景，平视。</p></div>
+        <div class="prompt"><div class="row"><span>English</span><button class="copy" type="button">复制</button></div><p class="text" data-lang="en">Seated on the steps, chin lifted, her gaze on the one white dove in the sky. Both hands rest on her knees. She does not point. The dove stays in the sky. Wide shot, eye level.</p></div>
+        <div class="actions"><button class="join" type="button" data-lang="zh">复制中文整段</button><button class="join" type="button" data-lang="en">复制英文整段</button></div>
+        <ul class="tags"><li>只抬下巴</li><li>不指向</li><li>鸽子在天上</li></ul>
+      </div>
+    </article>
+
+    </div>
+    <p class="empty">没有符合的动作。</p>
+  </section>
 </main>
 
 <footer>
-  <p>示例图用来对照风格句。前面是同一条咖啡馆街，模拟恐怖是同一家县城布店。不是某位画家或某部片子的原画面。点图片可放大。本地打开此文件即可，图片在旁边的 images 文件夹里。</p>
+  <p>示例图用来对照。风格页换的是风格句。镜头和动作页把画法锁成电影写实，只换机位或一个动作。不是某部片子的原画面。点图片可放大。本地打开此文件即可，图片在旁边的 images 文件夹里。</p>
 </footer>
 
 <div id="lightbox" role="dialog" aria-modal="true" aria-label="放大图片">
@@ -723,39 +1027,53 @@
 </div>
 
 <script>
-  const cards = [...document.querySelectorAll(".card")];
-  const count = document.querySelector("#count");
-  const empty = document.querySelector("#empty");
-  const q = document.querySelector("#q");
-  let cat = "all";
+  document.querySelectorAll(".library").forEach((lib) => {
+    const cards = [...lib.querySelectorAll(".card")];
+    const count = lib.querySelector(".count");
+    const empty = lib.querySelector(".empty");
+    const q = lib.querySelector(".q");
+    const unit = lib.dataset.unit;
+    let cat = "all";
 
-  cards.forEach((card) => {
-    card.dataset.blob = card.innerText.toLowerCase();
+    cards.forEach((card) => {
+      card.dataset.blob = card.innerText.toLowerCase();
+    });
+
+    function apply() {
+      const s = q.value.trim().toLowerCase();
+      let n = 0;
+      cards.forEach((card) => {
+        const show = (cat === "all" || card.dataset.cat === cat) && (!s || card.dataset.blob.includes(s));
+        card.hidden = !show;
+        if (show) n += 1;
+      });
+      count.textContent = n + " " + unit;
+      empty.classList.toggle("show", n === 0);
+    }
+
+    lib.querySelectorAll(".filters button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        cat = btn.dataset.cat;
+        lib.querySelectorAll(".filters button").forEach((b) => {
+          b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+        });
+        apply();
+      });
+    });
+    q.addEventListener("input", apply);
+    apply();
   });
 
-  function apply() {
-    const s = q.value.trim().toLowerCase();
-    let n = 0;
-    cards.forEach((card) => {
-      const show = (cat === "all" || card.dataset.cat === cat) && (!s || card.dataset.blob.includes(s));
-      card.hidden = !show;
-      if (show) n += 1;
-    });
-    count.textContent = n + " 种";
-    empty.classList.toggle("show", n === 0);
-  }
-
-  document.querySelectorAll(".filters button").forEach((btn) => {
+  document.querySelectorAll(".modes button").forEach((btn) => {
     btn.addEventListener("click", () => {
-      cat = btn.dataset.cat;
-      document.querySelectorAll(".filters button").forEach((b) => {
+      document.querySelectorAll(".modes button").forEach((b) => {
         b.setAttribute("aria-pressed", b === btn ? "true" : "false");
       });
-      apply();
+      document.querySelectorAll(".library").forEach((lib) => {
+        lib.classList.toggle("on", lib.id === btn.dataset.lib);
+      });
     });
   });
-  q.addEventListener("input", apply);
-  apply();
 
   function copyText(text) {
     const fallback = () => {
@@ -804,7 +1122,8 @@
       const lang = join.dataset.lang;
       const style = card.querySelector('.text[data-lang="' + lang + '"]').textContent.trim();
       const which = card.dataset.scene === "county" ? "county-" : "";
-      const scene = document.querySelector("#scene-" + which + lang).textContent.trim();
+      const sceneId = card.dataset.join === "look" ? "#look-" + lang : "#scene-" + which + lang;
+      const scene = document.querySelector(sceneId).textContent.trim();
       copyText(style + "\n\n" + scene).then(() => flash(join));
       return;
     }
